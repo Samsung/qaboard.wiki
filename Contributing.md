@@ -1,4 +1,4 @@
-**Welcome to the qaboard wiki!**
+**Welcome to the QA-Board wiki!**
 
 We plan to use the Wiki to discuss:
 - how to contribute to the project
