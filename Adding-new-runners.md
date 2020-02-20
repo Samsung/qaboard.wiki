@@ -14,10 +14,20 @@ Users usually don't want to run long-running or intensive tasks on their own com
 - [ ] [celery](http://www.celeryproject.org/) or [python-rq](https://python-rq.org/) since they are popular/easy/stable.
 - [ ] [ray](https://ray.readthedocs.io/en/latest/multiprocessing.html) since it's popular for ML.
 - [ ] at least one cloud-based task runner from AWS/Azure/Google?
-- [ ] [kubernetes](https://kubernetes.io/docs/tasks/) to be hype
+- [ ] [kubernetes](https://kubernetes.io/docs/tasks/) to be hype!
 
 ## Adding a new runner
-1. Implement your runner in *qaboard/runners/my_runner.py*. It should implement a simple API:
+1. Think about the configuration parameters needed for your runner.
+  - Add CLI options for `qa batch --myrunner-param `in *qaboard/qa.py*, and merge them into `job_options`.
+  - Add the parameters to your project's *qaboard.yaml*:
+
+```yaml
+runners:
+  my-runner:
+    parameter: value
+```
+
+2. Implement your runner in *qaboard/runners/my_runner.py*. It should implement a simple API:
 
 ```python
 from typing import Optionnal, List, Dict, Any
@@ -29,39 +39,24 @@ class MyRunner():
 
   def __init__(self, run_context : RunContext):
     raise NotImplementedError
+
   def start(self, blocking=True, **kwargs):
     raise NotImplementedError
+
   @staticmethod
   def start_jobs(jobs: List[Job], job_options: Optionnal[Dict[str, Any]], blocking=True):
       raise NotImplementedError
+
   @staticmethod
   def stop_jobs(jobs: List[Job], job_options: Optionnal[Dict[str, Any]]):
       raise NotImplementedError
 ```
 
-> You can look at *local.py* and *lsf.py* for some inspiration.
+3. Register the runner like the existing ones in *qaboard/runners/__init__.py*
+4. Happy debugging with `qa batch --runner=my-runner`!
 
-2. Register it with the others in *qaboard/runners/__init__.py*
-3. Add CLI options for `qa batch --myrunner-param `in *qaboard/qa.py*, and merge them into `job_options`.
-
-
-## Choosing your runner
-- Either via the project's *qaboard.yaml*:
-```yaml
-  runners:
-    default: my-runner
-```
-- or with `qa batch --runner=my-runner`
-
-## How to configure your runner
-- Either via the project's *qaboard.yaml*:
-```yaml
-runners:
-  my-runner:
-    parameter: value
-```
-
-- Or via the CLI options your added, `qa batch --myrunner-param X`
-- Or via environment variable matching the CLI options: `QA_MYRUNNER_PARAM`
+> Look at *local.py* and *lsf.py* for examples.
+>
+> Tip: you can use environment variables like `QA_RUNNER=my-runner`, `QA_MYRUNNER_PARAM`...
 
 
