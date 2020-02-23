@@ -17,14 +17,14 @@ Users usually don't want to run long-running or intensive tasks on their own com
 - [ ] [kubernetes](https://kubernetes.io/docs/tasks/) to be hype!
 
 ## Adding a new runner
-1. Think about the configuration parameters needed for your runner.
+1. Think about the configuration options needed for your runner.
   - Add CLI options for `qa batch --myrunner-param `in *qaboard/qa.py*, and merge them into `job_options`.
-  - Add the parameters to your project's *qaboard.yaml*:
+  - Add the options to your project's *qaboard.yaml*:
 
 ```yaml
 runners:
   my-runner:
-    parameter: value
+    option: value
 ```
 
 2. Implement your runner in *qaboard/runners/my_runner.py*. It should implement a simple API:
@@ -58,6 +58,6 @@ class MyRunner():
 
 > Look at *local.py* and *lsf.py* for examples.
 >
-> Tip: you can use environment variables like `QA_RUNNER=my-runner`, `QA_MYRUNNER_PARAM`...
+> Tip: you can use environment variables like `QA_RUNNER=my-runner`, `QA_MYRUNNER_OPTION`...
 
 
