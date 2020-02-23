@@ -39,18 +39,18 @@ class MyRunner():
   type = "my-runner"
 
   def __init__(self, run_context : RunContext):
-    raise NotImplementedError
+    self.run_context = run_context
 
-  def start(self, blocking=True, **kwargs):
-    raise NotImplementedError
-
+  # only those 2 methods are called on Runners currently
   @staticmethod
   def start_jobs(jobs: List[Job], job_options: Optional[Dict[str, Any]] = None, blocking=True):
       raise NotImplementedError
-
   @staticmethod
   def stop_jobs(jobs: List[Job], job_options: Optional[Dict[str, Any]] = None):
       raise NotImplementedError
+
+  def start(self, blocking=True, **kwargs):
+    raise NotImplementedError
 ```
 
 3. Register the runner like the existing ones in *qaboard/runners/__init__.py*
