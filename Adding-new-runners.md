@@ -30,7 +30,8 @@ runners:
 2. Implement your runner in *qaboard/runners/my_runner.py*. It should implement a simple API:
 
 ```python
-from typing import Optionnal, List, Dict, Any
+from __future__ import annotations
+from typing import Optional, List, Dict, Any
 from .job import Job
 from ..run import RunContext 
 
