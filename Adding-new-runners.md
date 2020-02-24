@@ -32,16 +32,18 @@ runners:
 ```python
 from __future__ import annotations
 from typing import Optional, List, Dict, Any
+
+from .base import BaseRunner
 from .job import Job
 from ..run import RunContext 
 
-class MyRunner():
+class MyRunner(BaseRunner):
   type = "my-runner"
 
   def __init__(self, run_context : RunContext):
     self.run_context = run_context
 
-  # only those 2 methods are called on Runners currently
+  # only those 2 methods are called directly right now
   @staticmethod
   def start_jobs(jobs: List[Job], job_options: Optional[Dict[str, Any]] = None, blocking=True):
       raise NotImplementedError
@@ -49,7 +51,7 @@ class MyRunner():
   def stop_jobs(jobs: List[Job], job_options: Optional[Dict[str, Any]] = None):
       raise NotImplementedError
 
-  def start(self, blocking=True, **kwargs):
+  def start(self, blocking=True):
     raise NotImplementedError
 ```
 
