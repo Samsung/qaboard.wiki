@@ -8,10 +8,10 @@ Users usually don't want to run long-running or intensive tasks on their own com
 
 ## Available Runners
 - [x] Using the local computer with [joblib](https://joblib.readthedocs.io/en/latest/)
+- [x] [celery](http://www.celeryproject.org/) or [python-rq](https://python-rq.org/), popular/easy/stable.
 - [x] [LSF](https://www.ibm.com/support/knowledgecenter/en/SSWRJV_10.1.0/lsf_welcome/lsf_welcome.html)
 
 ## Wishlist
-- [ ] [celery](http://www.celeryproject.org/) or [python-rq](https://python-rq.org/) since they are popular/easy/stable.
 - [ ] [ray](https://ray.readthedocs.io/en/latest/multiprocessing.html) since it's popular for ML.
 - [ ] at least one cloud-based task runner from AWS/Azure/Google?
 - [ ] [kubernetes](https://kubernetes.io/docs/tasks/) to be hype!
