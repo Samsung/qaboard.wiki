@@ -8,7 +8,7 @@ Users usually don't want to run long-running or intensive tasks on their own com
 
 ## Available Runners
 - [x] Using the local computer with [joblib](https://joblib.readthedocs.io/en/latest/)
-- [x] [celery](http://www.celeryproject.org/) or [python-rq](https://python-rq.org/), popular/easy/stable.
+- [x] [celery](http://www.celeryproject.org/)
 - [x] [LSF](https://www.ibm.com/support/knowledgecenter/en/SSWRJV_10.1.0/lsf_welcome/lsf_welcome.html)
 
 ## Wishlist
