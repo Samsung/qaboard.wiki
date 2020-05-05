@@ -1,24 +1,20 @@
 Users usually don't want to run long-running or intensive tasks on their own computer. QA-Board will try to dispatch "batches" of runs to _async task queues_. Those will handle job management, fairness...
 
-## TODO
-- [x] Make it easy to add more runner types
-- [x] Add docs on how to create new runner types
-- [ ] Enable tuning from the UI with runners (currently we assume we run from Samsung's infra......)
 
-
-## Available Runners
+## Available Runners for distributed computing
 - [x] Using the local computer with [joblib](https://joblib.readthedocs.io/en/latest/)
 - [x] [celery](http://www.celeryproject.org/)
 - [x] [LSF](https://www.ibm.com/support/knowledgecenter/en/SSWRJV_10.1.0/lsf_welcome/lsf_welcome.html)
 
-## Wishlist
+## List of possible future runner integrations
 - [ ] [ray](https://ray.readthedocs.io/en/latest/multiprocessing.html) since it's popular for ML.
 - [ ] at least one cloud-based task runner from AWS/Azure/Google?
 - [ ] [kubernetes](https://kubernetes.io/docs/tasks/) to be hype!
+- [ ] ...are you using something else? Tell us!
 
 ## Adding a new runner
 1. Think about the configuration options needed for your runner.
-  - Add CLI options for `qa batch --myrunner-param `in *qaboard/qa.py*, and merge them into `job_options`.
+  - [optional] Add CLI options for `qa batch --myrunner-param `in *qaboard/qa.py*, and merge them into `job_options`.
   - Add the options to your project's *qaboard.yaml*:
 
 ```yaml
