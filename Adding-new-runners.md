@@ -7,9 +7,10 @@ Users usually don't want to run long-running or intensive tasks on their own com
 - [x] [LSF](https://www.ibm.com/support/knowledgecenter/en/SSWRJV_10.1.0/lsf_welcome/lsf_welcome.html)
 
 ## List of possible future runner integrations
-- [ ] [ray](https://ray.readthedocs.io/en/latest/multiprocessing.html) since it's popular for ML.
 - [ ] at least one cloud-based task runner from AWS/Azure/Google?
 - [ ] [kubernetes](https://kubernetes.io/docs/tasks/) to be hype!
+- [ ] Jenkins used a task runner with a remote-shell job. It's ugly but common...
+- [ ] [ray](https://ray.readthedocs.io/en/latest/multiprocessing.html) since it's popular for ML.
 - [ ] ...are you using something else? Tell us!
 
 ## Adding a new runner
